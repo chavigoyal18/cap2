@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Grading System</title>
+  <style>
+    body { font-family: Arial; max-width: 400px; margin: 40px auto; }
+    input, button { display: block; margin: 10px 0; padding: 8px; width: 100%; }
+    #output { margin-top: 20px; padding: 12px; border: 1px solid #ccc; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <h1>Student Grading System</h1>
+  <input type="text" id="name" placeholder="Student name">
+  <input type="number" id="marks" placeholder="Marks (out of 100)">
+  <button onclick="calculateGrade()">Calculate Grade</button>
+  <div id="output"></div>
+
+  <script>
+    function calculateGrade() {
+      let name = document.getElementById("name").value;
+      let marks = Number(document.getElementById("marks").value);
+      let output = document.getElementById("output");
+      let grade;
+
+      if (name === "" || document.getElementById("marks").value === "" || marks < 0 || marks > 100) {
+        output.innerHTML = "<span class='error'>Please enter a name and valid marks between 0 and 100.</span>";
+        return;
+      }
+
+      if (marks >= 90)      grade = "A+";
+      else if (marks >= 80) grade = "A";
+      else if (marks >= 70) grade = "B";
+      else if (marks >= 60) grade = "C";
+      else if (marks >= 40) grade = "D";
+      else                  grade = "Fail";
+
+      output.innerHTML =
+        "<b>Name:</b> " + name + "<br>" +
+        "<b>Marks:</b> " + marks + "<br>" +
+        "<b>Grade:</b> " + grade;
+    }
+  </script>
+</body>
+</html>

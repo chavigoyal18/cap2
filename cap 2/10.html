@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Academic Performance Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #eef2f7; margin: 0; padding: 20px; }
+    h1 { text-align: center; color: #1a237e; }
+    .container { display: flex; flex-wrap: wrap; gap: 20px; max-width: 900px; margin: auto; }
+    .section { flex: 1; min-width: 280px; background: white; border: 1px solid #ccc;
+               border-radius: 10px; padding: 20px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input[type=text], input[type=number], select {
+      width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #aaa; border-radius: 5px;
+    }
+    .inline { font-weight: normal; display: inline; margin-right: 12px; }
+    #calcBtn { display: block; margin: 20px auto; padding: 12px 30px; background: #1a237e;
+               color: white; border: none; border-radius: 25px; cursor: pointer; font-size: 16px; }
+    #calcBtn:hover { background: #3949ab; }
+    #result { max-width: 900px; margin: auto; background: white; border-radius: 10px; padding: 20px; }
+    .error { color: red; font-weight: bold; }
+    .pass { color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Student Academic Performance Dashboard</h1>
+
+  <form id="dashboard">
+    <div class="container">
+      <div class="section">
+        <h3>Student Details</h3>
+        <label for="sname">Student Name</label>
+        <input type="text" id="sname" placeholder="Enter name" required>
+
+        <label for="sid">Student ID</label>
+        <input type="number" id="sid" placeholder="Enter ID" min="1" required>
+
+        <label for="course">Course</label>
+        <select id="course" required>
+          <option value="">-- Select --</option>
+          <option>BCA</option><option>B.Sc.</option><option>B.Tech.</option>
+        </select>
+
+        <label>Gender</label>
+        <label class="inline"><input type="radio" name="gender" value="Male" checked> Male</label>
+        <label class="inline"><input type="radio" name="gender" value="Female"> Female</label>
+        <label class="inline"><input type="radio" name="gender" value="Other"> Other</label>
+
+        <label>Subjects</label>
+        <label class="inline"><input type="checkbox" checked> Maths</label>
+        <label class="inline"><input type="checkbox" checked> Science</label>
+        <label class="inline"><input type="checkbox" checked> English</label>
+      </div>
+
+      <div class="section">
+        <h3>Marks (0-100)</h3>
+        <label for="m1">Maths</label>
+        <input type="number" id="m1" min="0" max="100" placeholder="Marks" required>
+        <label for="m2">Science</label>
+        <input type="number" id="m2" min="0" max="100" placeholder="Marks" required>
+        <label for="m3">English</label>
+        <input type="number" id="m3" min="0" max="100" placeholder="Marks" required>
+      </div>
+    </div>
+    <button type="submit" id="calcBtn">Calculate Performance</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    alert("Welcome to the Student Academic Performance Dashboard!");
+    let proceed = confirm("Do you want to calculate your academic performance?");
+    if (proceed) {
+      let enteredName = prompt("Enter your name:");
+      if (enteredName) document.getElementById("sname").value = enteredName;
+    }
+
+    document.getElementById("dashboard").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let name = document.getElementById("sname").value;
+      let id = document.getElementById("sid").value;
+      let course = document.getElementById("course").value;
+      let gender = document.querySelector("input[name=gender]:checked").value;
+      let m1 = Number(document.getElementById("m1").value);
+      let m2 = Number(document.getElementById("m2").value);
+      let m3 = Number(document.getElementById("m3").value);
+      let result = document.getElementById("result");
+
+      let valid = m1 >= 0 && m1 <= 100 && m2 >= 0 && m2 <= 100 && m3 >= 0 && m3 <= 100;
+      if (!valid) {
+        result.innerHTML = "<p class='error'>Error: Marks must be between 0 and 100.</p>";
+        return;
+      }
+
+      let total = m1 + m2 + m3;
+      let average = total / 3;
+      let passedAll = m1 >= 40 && m2 >= 40 && m3 >= 40;
+
+      let grade;
+      if (average >= 90)      grade = "A+";
+      else if (average >= 80) grade = "A";
+      else if (average >= 70) grade = "B";
+      else if (average >= 60) grade = "C";
+      else if (average >= 40) grade = "D";
+      else                    grade = "Fail";
+
+      let eligibility = passedAll ? "Eligible for next semester" : "Not eligible for next semester";
+
+      result.innerHTML =
+        "<h3>Performance Report</h3>" +
+        "<p><b>Name:</b> " + name + " &nbsp; <b>ID:</b> " + id + "</p>" +
+        "<p><b>Course:</b> " + course + " &nbsp; <b>Gender:</b> " + gender + "</p>" +
+        "<p><b>Total Marks:</b> " + total + " / 300</p>" +
+        "<p><b>Average:</b> " + average.toFixed(2) + "</p>" +
+        "<p><b>Grade:</b> " + grade + "</p>" +
+        "<p><b>Result:</b> " + (passedAll ? "Passed all subjects" : "Failed in one or more subjects") + "</p>" +
+        "<p class='" + (passedAll ? "pass" : "error") + "'>" + eligibility + "</p>";
+    });
+  </script>
+</body>
+</html>

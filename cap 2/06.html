@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head><title>Billing System</title></head>
+<body>
+<h2>Shopping Store Billing System</h2>
+<script>
+  
+  let customerName = prompt("Enter customer name:");          // String
+  let purchaseAmount = Number(prompt("Enter purchase amount (₹):")); // Number
+  let isPremium = confirm("Is the customer a premium member?");      // Boolean
+  let couponCode = null;                                      // Null
+  let remarks;                                                // Undefined
+  let customer = { name: customerName, premium: isPremium };  // Object
+  let items = ["Shirt", "Shoes", "Bag"];                      // Array
+
+  console.log(typeof customerName, typeof purchaseAmount, typeof isPremium,
+              couponCode, remarks, customer, items);
+
+  
+  let eligible = purchaseAmount >= 2000;
+  let premiumEligible = isPremium && purchaseAmount >= 2000;
+
+  
+  let discountPercent = !eligible ? 0 : (premiumEligible ? 20 : 10);
+
+  
+  let discountAmount = (purchaseAmount * discountPercent) / 100;
+  let finalAmount = purchaseAmount;
+  finalAmount -= discountAmount;   
+
+  let summary =
+    "----- BILLING SUMMARY -----\n" +
+    "Customer Name: " + customerName + "\n" +
+    "Purchase Amount: ₹" + purchaseAmount + "\n" +
+    "Membership: " + (isPremium ? "Premium" : "Regular") + "\n" +
+    "Discount Received: ₹" + discountAmount + " (" + discountPercent + "%)\n" +
+    "Final Payable Amount: ₹" + finalAmount;
+
+  alert(summary);
+  document.write("<pre>" + summary + "</pre>");
+</script>
+</body>
+</html>

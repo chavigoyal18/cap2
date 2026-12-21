@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head><title>Student Records</title></head>
+<body>
+<h2>University Student Record Management System</h2>
+<p>Open the browser console (F12) to see the output.</p>
+<script>
+  const students = [
+    { id: 1, name: "Aman",  marks: 75, attendance: 85 },
+    { id: 2, name: "Priya", marks: 55, attendance: 90 },
+    { id: 3, name: "Rahul", marks: 80, attendance: 75 },
+    { id: 4, name: "Neha",  marks: 65, attendance: 95 },
+    { id: 5, name: "Karan", marks: 45, attendance: 70 }
+  ];
+
+  
+  const student = students.find(s => s.id === 3);
+  console.log("Student with ID 3:", student);
+
+  
+  const names = students.map(s => s.name);
+  console.log("Student names:", names);
+
+  
+  const passed = students.filter(s => s.marks >= 60);
+  console.log("Students with 60+ marks:", passed);
+
+  
+  students.forEach(s => {
+    console.log("Name: " + s.name);
+    console.log("Marks: " + s.marks);
+  });
+
+  
+  const totalMarks = students.reduce((total, s) => total + s.marks, 0);
+  console.log("Total Marks: " + totalMarks);
+
+  
+  const average = students.reduce((sum, s) => sum + s.marks, 0) / students.length;
+  console.log("Average Marks: " + average);
+</script>
+</body>
+</html>

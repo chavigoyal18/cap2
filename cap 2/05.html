@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>College Navigation</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    nav {
+      display: flex; flex-direction: row; flex-wrap: wrap;
+      justify-content: space-between; align-items: center;
+      background-color: #1a237e; padding: 12px 30px; border-bottom: 4px solid #ffc107;
+    }
+    .logo { color: #ffc107; font-size: 24px; font-weight: bold; }
+    .links { display: flex; flex-wrap: wrap; gap: 25px; }
+    .links a { color: white; text-decoration: none; padding: 8px 14px; border-radius: 4px; }
+    .links a:hover { background-color: #ffc107; color: #1a237e; }
+    @media (max-width: 600px) {
+      nav { flex-direction: column; gap: 10px; }
+      .links { flex-direction: column; align-items: center; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Greenfield College</div>
+    <div class="links">
+      <a href="#">Home</a><a href="#">About Us</a><a href="#">Departments</a>
+      <a href="#">Admissions</a><a href="#">Contact</a>
+    </div>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head><title>Food Ordering</title></head>
+<body>
+<h2>Online Food Ordering and Billing System</h2>
+<p>Open the console (F12) to see array method results.</p>
+<script>
+  const menu = [
+    { id: 1, name: "Pizza",   price: 350, available: true },
+    { id: 2, name: "Burger",  price: 150, available: true },
+    { id: 3, name: "Pasta",   price: 250, available: false },
+    { id: 4, name: "Sandwich",price: 120, available: true },
+    { id: 5, name: "Fries",   price: 90,  available: true }
+  ];
+
+  
+  let restaurant = "Tasty Bites";      
+  let tableNo = 12;                    
+  let isOpen = true;                   
+  let coupon = null;                   
+  let note;                            
+  let owner = { name: "Mr. Gupta" };   
+  let specials = ["Pizza", "Fries"];   
+
+  
+  let customerName = prompt("Enter your name:");
+  let quantity = Number(prompt("Enter quantity:"));
+  let isMember = confirm("Are you a registered member?");
+
+  
+  let selectedId = 2;
+  let selectedItem = menu.find(item => item.id === selectedId);
+  console.log("Selected item:", selectedItem);
+
+
+  const availableNames = menu.filter(i => i.available).map(i => i.name);
+  console.log("Available items:", availableNames);
+
+  
+  console.log("Items below ₹200:", menu.filter(i => i.price < 200));
+
+  
+  menu.filter(i => i.available).forEach(i => console.log(i.name + " - ₹" + i.price));
+
+  
+  const menuTotal = menu.reduce((sum, i) => sum + i.price, 0);
+  console.log("Total value of menu: ₹" + menuTotal);
+
+  
+  let totalAmount = selectedItem.price * quantity;
+  let bigOrder = totalAmount >= 500;
+  let qualifies = isMember && bigOrder;
+
+  let discountPercent = !bigOrder ? 0 : (isMember ? 15 : 5);
+  let discount = (totalAmount * discountPercent) / 100;
+  let finalAmount = totalAmount;
+  finalAmount -= discount;
+
+  alert(
+    "----- BILL SUMMARY -----\n" +
+    "Customer: " + customerName + "\n" +
+    "Item: " + selectedItem.name + "\n" +
+    "Quantity: " + quantity + "\n" +
+    "Total Amount: ₹" + totalAmount + "\n" +
+    "Discount: ₹" + discount + " (" + discountPercent + "%)\n" +
+    "Final Payable: ₹" + finalAmount
+  );
+</script>
+</body>
+</html>
